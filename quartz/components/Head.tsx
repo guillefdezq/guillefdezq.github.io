@@ -26,7 +26,7 @@ export default (() => {
     const url = new URL(`https://${cfg.baseUrl ?? "example.com"}`)
     const path = url.pathname as FullSlug
     const baseDir = fileData.slug === "404" ? path : pathToRoot(fileData.slug!)
-    const iconPath = joinSegments(baseDir, "static/icon.png")
+    const iconPath = joinSegments(baseDir, "static/lucid.svg")
 
     // The page's public URL, as the sitemap lists it: `folder/` for `folder/index`,
     // no `index` for the home page, encoded.
@@ -109,7 +109,9 @@ export default (() => {
           </>
         )}
 
-        <link rel="icon" href={iconPath} />
+        <link rel="icon" type="image/svg+xml" href={iconPath} />
+        <link rel="preload" href={joinSegments(baseDir, "static/fonts/IBM-VGA-8x16.woff")} as="font" type="font/woff" crossOrigin="anonymous" />
+        <script src={joinSegments(baseDir, "static/lucid-shell.js")} defer data-persist="" />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
 
