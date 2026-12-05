@@ -1,6 +1,6 @@
 ---
 title: Sobre mí
 ---
-Sección en construcción.
+Soy ingeniero informático, graduado por la UNED en 2026. Puedes consultar mi formación, competencias y proyectos académicos en [[curriculum|mi currículum]].
 
 [[index|Inicio]]
