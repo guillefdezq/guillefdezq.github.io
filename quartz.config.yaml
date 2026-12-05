@@ -1,0 +1,23 @@
+extends: default
+configuration:
+  pageTitle: "Guillermo Fernández Quesada"
+  pageTitleSuffix: " | LucidOS"
+  baseUrl: guillefdezq.github.io
+  locale: es-ES
+  analytics: null
+  prefetch: hover
+  publishAssets: referenced
+  theme:
+    fontOrigin: local
+    typography:
+      header: system-ui
+      body: system-ui
+      code: monospace
+plugins:
+  - source: "@quartz-community/og-image"
+    enabled: false
+  - source: "@quartz-community/footer"
+    options:
+      links:
+        GitHub: https://github.com/guillefdezq
+        Discord Community: null
