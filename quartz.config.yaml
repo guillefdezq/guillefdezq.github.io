@@ -7,15 +7,19 @@ configuration:
   analytics: null
   prefetch: hover
   publishAssets: referenced
+  fonts:
+    fontOrigin: local
   theme:
-    fontOrigin: googleFonts
+    fontOrigin: local
     cdnCaching: false
     typography:
-      header: IBM Plex Mono
-      body: IBM Plex Mono
-      code: IBM Plex Mono
+      header: IBM VGA 8x16
+      body: IBM VGA 8x16
+      code: IBM VGA 8x16
 plugins:
   - source: "@quartz-community/darkmode"
+    enabled: false
+  - source: "@quartz-community/favicon"
     enabled: false
   - source: "@quartz-community/og-image"
     enabled: false
