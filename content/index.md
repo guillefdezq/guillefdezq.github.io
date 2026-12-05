@@ -10,6 +10,7 @@ Bienvenido a mi portfolio y jardín digital. Este espacio conecta tecnología, p
 - [[hobbies|Aficiones]]
 - [[identidad|Sobre mí]]
 - [[curriculum|Currículum]]
+- [[roadmap|Hoja de ruta de LucidOS]]
 
 > [!note] LucidOS v0.1
 > Sitio en construcción. Las secciones se ampliarán progresivamente.
