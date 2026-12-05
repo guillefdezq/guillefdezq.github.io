@@ -1,67 +1,90 @@
 @use "./variables.scss" as *;
 
-// Lucid TUI — Unix / VGA, no raster assets or animation.
+/* IBM VGA 8x16 — VileR, CC BY-SA 4.0. Original WebPlus WOFF, served locally. */
+@font-face {
+  font-family: "IBM VGA 8x16";
+  src: url("/static/fonts/IBM-VGA-8x16.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 :root, :root[saved-theme="dark"] {
   color-scheme: dark;
-  --light: #080b10;
-  --lightgray: #344057;
-  --gray: #8998ae;
-  --darkgray: #b9c1cc;
-  --dark: #e0e7f2;
-  --secondary: #8cafff;
-  --tertiary: #c5d6f5;
-  --highlight: #152c60;
-  --textHighlight: #244a9b;
-  --bodyFont: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-  --headerFont: var(--bodyFont);
-  --titleFont: var(--bodyFont);
-  --codeFont: var(--bodyFont);
+  --light: #080b10; --lightgray: #344057; --gray: #a0adc0;
+  --darkgray: #b9c1cc; --dark: #e0e7f2;
+  --secondary: #8cafff; --tertiary: #c5d6f5;
+  --highlight: #152c60; --textHighlight: #244a9b;
+  --lucid-panel: #0d121c; --lucid-border: #53617a;
+  --lucid-bar: #1b3470; --lucid-chrome: #b9c1cc;
+  --bodyFont: "IBM VGA 8x16", ui-monospace, Consolas, monospace;
+  --headerFont: var(--bodyFont); --titleFont: var(--bodyFont); --codeFont: var(--bodyFont);
 }
-html { scroll-behavior: auto; }
-body { background: #080b10; font-size: 15px; line-height: 1.65; }
-body::before {
-  content: "LUCID.SYS / KNOWLEDGE WORKSPACE";
-  display: block; padding: .4rem 1rem;
-  background: #b9c1cc; color: #101827;
-  font-weight: 600; font-size: .8rem; letter-spacing: .06em;
+html { scroll-behavior: auto; width: auto; }
+body { margin: 0; background: var(--light); font-family: var(--bodyFont); font-size: 16px; line-height: 1.5; }
+button, input, select, textarea { font: inherit; }
+.page { max-width: 1440px; padding: 12px; box-sizing: border-box; }
+.lucid-header, .lucid-bottom { border: 1px solid var(--lucid-border); min-width: 0; }
+.lucid-top, .lucid-status { background: var(--lucid-chrome); color: #101827; display: flex; justify-content: space-between; gap: 12px; padding: 4px 12px; flex-wrap: wrap; }
+.lucid-menu, .lucid-keys { display: flex; flex-wrap: wrap; align-items: stretch; background: #171f2d; border-bottom: 1px solid var(--lucid-border); }
+.lucid-menu a, .lucid-menu button, .lucid-keys a, .lucid-keys button {
+  display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px;
+  background: transparent; color: #c5d6f5; border: 0; font-weight: normal;
+  font-size: 16px; cursor: pointer; text-decoration: none; min-height: 32px; box-sizing: border-box;
 }
-.page { max-width: 1600px; }
-.page #quartz-body .sidebar { gap: 1rem; padding-top: 1.5rem; }
-.page #quartz-body .page-header { margin-top: 1.5rem; }
-.page #quartz-body .center > article {
-  background: #0d121c; border: 1px solid #53617a;
-  padding: clamp(1rem, 3vw, 2rem); box-sizing: border-box;
+.lucid-menu a[aria-current="page"], .lucid-menu a:hover, .lucid-menu button:hover,
+.lucid-keys a:hover, .lucid-keys button:hover { background: #244a9b; color: white; }
+.lucid-hero { display: flex; align-items: center; gap: 24px; padding: 24px; background: linear-gradient(120deg,#0b1019,#121d33); }
+.lucid-logo { color: #7ba7ff; flex: 0 0 auto; display: flex; }
+.lucid-kicker { color: #a0adc0; font-size: 16px; overflow-wrap: anywhere; }
+.lucid-brand { font-size: 48px; line-height: 1.1; color: #c5d6f5; font-weight: normal; text-decoration: none; display: inline-block; }
+.lucid-brand span { color: #7ba7ff; }
+.lucid-name { color: #e0e7f2; font-size: 24px; }
+.lucid-path, .lucid-panel-title { background: var(--lucid-bar); color: #dbe7ff; padding: 4px 10px; overflow-wrap: anywhere; }
+.page > #quartz-body { gap: 10px; margin: 10px 0; padding: 0; }
+.page #quartz-body .sidebar { gap: 10px; padding: 0; height: auto; position: static; min-width: 0; }
+.page #quartz-body .page-header { margin: 0; padding: 12px; border: 1px solid var(--lucid-border); background: var(--lucid-panel); }
+.page #quartz-body .center { min-width: 0; }
+.page #quartz-body .center > article { background: var(--lucid-panel); border: 1px solid var(--lucid-border); padding: clamp(16px,2vw,24px); box-sizing: border-box; min-height: 220px; overflow-wrap: anywhere; }
+@media (min-width:1201px) {
+  .page > #quartz-body { grid-template-columns: minmax(190px, 240px) minmax(0, 1fr) minmax(230px, 290px); }
 }
-.page-title { font-size: 1.15rem; line-height: 1.4; }
+@media (min-width:801px) and (max-width:1200px) {
+  .page > #quartz-body { grid-template-columns: minmax(180px, 220px) minmax(0,1fr); }
+}
+.page-title { font-size: 16px; line-height: 1.5; }
 .page-title a { color: #c5d6f5; }
-.article-title { font-size: clamp(1.6rem, 4vw, 2.5rem); letter-spacing: -.05em; }
-h1, h2, h3 { letter-spacing: -.035em; }
-.explorer, .graph, .backlinks, .toc {
-  border: 1px solid #53617a; background: #0d121c;
-  padding: .65rem; box-sizing: border-box; min-width: 0;
-}
-.explorer h2, .graph h3, .backlinks h3, .toc h3 {
-  background: #1b3470; color: #dbe7ff; padding: .35rem .5rem;
-  margin: 0 0 .65rem; font-size: .8rem; text-transform: uppercase;
-  letter-spacing: .07em;
-}
-.graph .graph-container { border-radius: 0; border-color: #53617a; }
+.article-title, .page article h1 { font-size: 32px; line-height: 1.25; }
+h1,h2,h3,h4 { letter-spacing: normal; font-weight: normal; }
+.explorer, .graph, .backlinks, .toc { border: 1px solid var(--lucid-border); background: var(--lucid-panel); padding: 8px; box-sizing: border-box; min-width: 0; }
+.explorer h2, .graph h3, .backlinks h3, .toc h3 { background: var(--lucid-bar); color: #dbe7ff; padding: 4px 8px; margin: 0 0 8px; font-size: 16px; text-transform: uppercase; }
+.graph .graph-container { border-radius: 0; border-color: var(--lucid-border); }
+.graph { scroll-margin-top: 16px; }
 a.internal, button, input, pre, code, .callout, .popover-inner { border-radius: 0 !important; }
-a.internal { background: transparent; text-decoration: underline; text-underline-offset: .2em; }
-a.internal:hover { background: #244a9b; color: #fff; }
-button, input { font-family: var(--bodyFont); }
+a.internal { background: transparent; text-decoration: underline; text-underline-offset: .15em; }
+a.internal:hover { background: #244a9b; color: white; }
 :focus-visible { outline: 2px solid #8cafff; outline-offset: 3px; }
-pre { background: #05080d; border: 1px solid #53617a; }
-footer { border-top: 1px solid #53617a; padding-top: .75rem; }
-footer::after {
-  content: "SYSTEM ONLINE  /  UTF-8  /  STATIC  /  VGA";
-  display: block; background: #b9c1cc; color: #101827;
-  padding: .35rem .65rem; font-size: .75rem;
-}
+pre { background: #05080d; border: 1px solid var(--lucid-border); }
+footer { border-top: 1px solid var(--lucid-border); padding-top: 8px; }
+.lucid-bottom { background: #080b10; }
+.lucid-shell { margin: 10px; border: 1px solid var(--lucid-border); background: #05080d; }
+.lucid-shell-body { padding: 12px; }
+#lucid-output { background: transparent; border: 0; color: #b9c1cc; margin: 0 0 8px; padding: 0; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 48px; max-height: 220px; overflow-y: auto; }
+#lucid-command-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#lucid-command-form label { color: #8cafff; }
+#lucid-command { flex: 1 1 120px; min-width: 0; border: 1px solid transparent; background: #0d121c; color: #e0e7f2; padding: 4px 6px; }
+#lucid-command-form button { border: 1px solid var(--lucid-border); background: var(--lucid-bar); color: #dbe7ff; padding: 4px 12px; cursor: pointer; }
+.lucid-keys { padding: 4px 10px; gap: 6px; border-top: 1px solid var(--lucid-border); }
+.lucid-keys a, .lucid-keys button { background: #152c60; }
+.lucid-credit { padding: 6px 12px; font-size: 16px; color: #a0adc0; }
 @media all and ($mobile) {
-  .page #quartz-body .sidebar { padding: .75rem 0; }
-  .page #quartz-body .center > article { padding: 1rem; }
-  .page-title { font-size: 1rem; }
+  .page { padding: 6px; }
+  .lucid-hero { gap: 12px; padding: 16px; }
+  .lucid-brand { font-size: 32px; }
+  .lucid-name { font-size: 16px; }
+  .lucid-logo svg { width: 40px; height: 40px; }
+  .lucid-menu a, .lucid-menu button { padding: 6px 8px; }
+  .page #quartz-body .sidebar { padding: 0; }
+  .page #quartz-body .sidebar.right > * { min-width: min(100%, 180px); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
