@@ -57,6 +57,37 @@ GitHub Actions podrá ejecutar scripts reales de Bash en tareas programadas o al
 
 Si algún experimento necesita un backend, se evaluará aparte; no quiero que el funcionamiento básico dependa de un servidor propio. No se expondrán secretos, tokens de escritura, ni ejecución arbitraria de comandos en infraestructura compartida.
 
+### Markdown ejecutable y componentes interactivos (LucidBlocks)
+
+- [ ] Implementar bloques de código ejecutable y componentes web nativos dentro de las notas Markdown.
+
+Quiero que las notas técnicas no sean únicamente documentación estática. Cuando explique cómo implementar un algoritmo, una herramienta, una interfaz o un procedimiento, me gustaría integrar su implementación real en la propia página: controles, formularios, botones, gráficos y resultados que respondan a la interacción del visitante. No se trata de mostrar una captura ni de simular la ejecución mediante la terminal de LucidOS.
+
+#### Ejemplos previstos
+
+- Una nota sobre redes que incluya una calculadora de subredes IPv4 funcional.
+- Una explicación de algoritmos que permita modificar los datos de entrada y visualizar los pasos y el resultado del algoritmo real.
+- Un tutorial de JavaScript o CSS que incluya la demostración funcional de la interfaz descrita.
+- Una nota sobre APIs que permita introducir una consulta, solicitar datos a una fuente pública compatible y mostrar los resultados reales con su procedencia y fecha de consulta.
+- Una explicación de un script Bash que permita ejecutar su lógica real cuando exista un entorno compatible y aislado; en caso contrario, mostrar el código y explicar sus requisitos sin fingir la ejecución.
+
+#### Propuesta técnica
+
+Investigar una extensión o plugin de Quartz que reconozca bloques Markdown explícitamente marcados como interactivos y los transforme durante la compilación en componentes HTML, CSS y JavaScript. Por ejemplo, un bloque `lucid` podría declarar el identificador de un componente revisado y sus parámetros. El código de implementación podría mantenerse en módulos versionados o, para notas de confianza, compilarse desde bloques de código autorizados tras una revisión. La sintaxis definitiva se decidirá durante el desarrollo.
+
+Los componentes se renderizarán dentro del cuerpo de la nota, compartirán las variables CSS y la tipografía del tema activo y podrán utilizarse con teclado y en móvil. Deberán funcionar también tras la navegación SPA de Quartz, sin duplicar listeners ni conservar recursos innecesarios entre páginas. Los bloques de código convencionales seguirán siendo ejemplos de solo lectura.
+
+#### Restricciones y seguridad
+
+- Ejecución explícita y limitada a código propio revisado. Nunca ejecutar automáticamente código copiado de fuentes externas, contenido generado sin revisar o datos introducidos por visitantes.
+- Preferir un registro de componentes y parámetros validados; evitar `eval`, `new Function` y la inyección indiscriminada de scripts o HTML.
+- Los componentes de confianza podrán integrarse directamente en el DOM de la nota. El código experimental o editable por visitantes deberá ejecutarse en un entorno aislado (por ejemplo, un iframe sandbox sin acceso al origen principal, o un worker con permisos limitados, según el caso), con límites de tiempo y recursos. El aislamiento técnico no implica que la interfaz tenga que parecer una simulación.
+- JavaScript puede ejecutarse realmente en el navegador; Bash, Python y otros lenguajes requieren un runtime compatible, WebAssembly, emulación o ejecución durante la compilación. No se afirmará que un script Bash se ejecuta en vivo si solo se está reproduciendo su salida.
+- No exponer credenciales ni permitir acceso arbitrario al sistema de archivos, al repositorio o a servicios externos. Las consultas de red se limitarán a fuentes autorizadas y compatibles con CORS, con tratamiento de errores.
+- Cargar los módulos pesados bajo demanda, ofrecer alternativa estática accesible y mantener el sitio usable en dispositivos de bajo rendimiento.
+
+Esta funcionalidad es distinta de LucidShell: la terminal permite navegar y consultar información mediante comandos; LucidBlocks convierte cada nota en una posible aplicación interactiva integrada en el sitio.
+
 ## Otras ideas para explorar
 
 Las siguientes son propuestas abiertas, no decisiones definitivas.
@@ -78,7 +109,7 @@ Las siguientes son propuestas abiertas, no decisiones definitivas.
 | 1 | Estabilizar la interfaz VGA, accesibilidad y rendimiento |
 | 2 | Ampliar el contenido técnico, portfolio y música |
 | 3 | Crear un sistema de temas y preferencias persistentes |
-| 4 | Ampliar la terminal y la búsqueda local |
+| 4 | Ampliar la terminal y la búsqueda local; crear los primeros LucidBlocks ejecutables |
 | 5 | Integrar fuentes públicas de información y datos actualizados mediante APIs o Actions |
 | 6 | Experimentar con herramientas Linux aisladas, WebAssembly y escritorio interactivo |
 
