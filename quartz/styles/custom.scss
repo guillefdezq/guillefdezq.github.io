@@ -1,3 +1,68 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+// Lucid TUI — Unix / VGA, no raster assets or animation.
+:root, :root[saved-theme="dark"] {
+  color-scheme: dark;
+  --light: #080b10;
+  --lightgray: #344057;
+  --gray: #8998ae;
+  --darkgray: #b9c1cc;
+  --dark: #e0e7f2;
+  --secondary: #8cafff;
+  --tertiary: #c5d6f5;
+  --highlight: #152c60;
+  --textHighlight: #244a9b;
+  --bodyFont: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --headerFont: var(--bodyFont);
+  --titleFont: var(--bodyFont);
+  --codeFont: var(--bodyFont);
+}
+html { scroll-behavior: auto; }
+body { background: #080b10; font-size: 15px; line-height: 1.65; }
+body::before {
+  content: "LUCID.SYS / KNOWLEDGE WORKSPACE";
+  display: block; padding: .4rem 1rem;
+  background: #b9c1cc; color: #101827;
+  font-weight: 600; font-size: .8rem; letter-spacing: .06em;
+}
+.page { max-width: 1600px; }
+.page #quartz-body .sidebar { gap: 1rem; padding-top: 1.5rem; }
+.page #quartz-body .page-header { margin-top: 1.5rem; }
+.page #quartz-body .center > article {
+  background: #0d121c; border: 1px solid #53617a;
+  padding: clamp(1rem, 3vw, 2rem); box-sizing: border-box;
+}
+.page-title { font-size: 1.15rem; line-height: 1.4; }
+.page-title a { color: #c5d6f5; }
+.article-title { font-size: clamp(1.6rem, 4vw, 2.5rem); letter-spacing: -.05em; }
+h1, h2, h3 { letter-spacing: -.035em; }
+.explorer, .graph, .backlinks, .toc {
+  border: 1px solid #53617a; background: #0d121c;
+  padding: .65rem; box-sizing: border-box; min-width: 0;
+}
+.explorer h2, .graph h3, .backlinks h3, .toc h3 {
+  background: #1b3470; color: #dbe7ff; padding: .35rem .5rem;
+  margin: 0 0 .65rem; font-size: .8rem; text-transform: uppercase;
+  letter-spacing: .07em;
+}
+.graph .graph-container { border-radius: 0; border-color: #53617a; }
+a.internal, button, input, pre, code, .callout, .popover-inner { border-radius: 0 !important; }
+a.internal { background: transparent; text-decoration: underline; text-underline-offset: .2em; }
+a.internal:hover { background: #244a9b; color: #fff; }
+button, input { font-family: var(--bodyFont); }
+:focus-visible { outline: 2px solid #8cafff; outline-offset: 3px; }
+pre { background: #05080d; border: 1px solid #53617a; }
+footer { border-top: 1px solid #53617a; padding-top: .75rem; }
+footer::after {
+  content: "SYSTEM ONLINE  /  UTF-8  /  STATIC  /  VGA";
+  display: block; background: #b9c1cc; color: #101827;
+  padding: .35rem .65rem; font-size: .75rem;
+}
+@media all and ($mobile) {
+  .page #quartz-body .sidebar { padding: .75rem 0; }
+  .page #quartz-body .center > article { padding: 1rem; }
+  .page-title { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
