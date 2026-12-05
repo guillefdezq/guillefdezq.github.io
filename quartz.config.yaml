@@ -8,12 +8,15 @@ configuration:
   prefetch: hover
   publishAssets: referenced
   theme:
-    fontOrigin: local
+    fontOrigin: googleFonts
+    cdnCaching: false
     typography:
-      header: system-ui
-      body: system-ui
-      code: monospace
+      header: IBM Plex Mono
+      body: IBM Plex Mono
+      code: IBM Plex Mono
 plugins:
+  - source: "@quartz-community/darkmode"
+    enabled: false
   - source: "@quartz-community/og-image"
     enabled: false
   - source: "@quartz-community/footer"
