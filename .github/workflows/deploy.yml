@@ -28,7 +28,17 @@ jobs:
       - run: npm ci
       - run: npx quartz plugin install
       - run: npx quartz plugin install --from-config
+      - name: Install original IBM VGA webfont
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 'https://int10h.org/oldschool-pc-fonts/download/oldschool_pc_font_pack_v2.2_web.zip' -o /tmp/lucid-vga.zip
+          echo '614e7eb1541cff3e6a163df43c0ad6da  /tmp/lucid-vga.zip' | md5sum -c -
+          mkdir -p quartz/static/fonts
+          python3 -c 'import zipfile,pathlib; z=zipfile.ZipFile("/tmp/lucid-vga.zip"); matches=[n for n in z.namelist() if n.rsplit("/",1)[-1]=="WebPlus_IBM_VGA_8x16.woff"]; assert len(matches)==1,matches; pathlib.Path("quartz/static/fonts/IBM-VGA-8x16.woff").write_bytes(z.read(matches[0]))'
       - run: npx quartz build
+      - name: Verify VGA font in generated site
+        run: test -s public/static/fonts/IBM-VGA-8x16.woff
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
